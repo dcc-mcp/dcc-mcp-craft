@@ -81,7 +81,12 @@ def preflight(args):
     ).strip()
     require(tag_commit == args.commit, "tag differs from the approved commit")
     subprocess.run(["git", "merge-base", "--is-ancestor", args.commit, "refs/remotes/origin/main"], check=True)
-    import tomllib  # Release automation is explicitly run on Python 3.12.
+    try:
+        import tomllib  # Release automation uses Python 3.12.
+    except ModuleNotFoundError:
+        # The package's Python 3.10 development/test lane uses the official
+        # backport; the host runtime itself does not require TOML parsing.
+        import tomli as tomllib
 
     project = tomllib.loads(subprocess.check_output(["git", "show", f"{args.commit}:pyproject.toml"], text=True))[
         "project"

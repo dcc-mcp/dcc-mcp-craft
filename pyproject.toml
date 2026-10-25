@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = ["dcc-mcp-core>=0.20.44,<0.21.0", "mcp>=1.30,<2", "jsonschema>=4.18,<5", "referencing>=0.30,<1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "build>=1.2", "twine>=6"]
+dev = ["pytest>=8", "ruff>=0.8", "build>=1.2", "twine>=6", "tomli>=2,<3; python_version < '3.11'"]
 native-test = ["pillow>=10,<13", "pypdf>=5,<7"]
 
 [project.scripts]
