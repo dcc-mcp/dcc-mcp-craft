@@ -18,11 +18,12 @@ from pathlib import Path, PurePosixPath
 REPOSITORY = "dcc-mcp/dcc-mcp-craft"
 PROJECT = "dcc-mcp-craft"
 EXPECTED_JOBS = {
-    "ubuntu-latest / Python 3.10 / Core 0.20.44",
-    "ubuntu-latest / Python 3.12 / Core 0.20.44",
-    "windows-latest / Python 3.12 / Core 0.20.44",
-    "macos-latest / Python 3.12 / Core 0.20.44",
+    "ubuntu-latest / Python 3.10 / Core 0.22.2",
+    "ubuntu-latest / Python 3.12 / Core 0.22.2",
+    "windows-latest / Python 3.12 / Core 0.22.2",
+    "macos-latest / Python 3.12 / Core 0.22.2",
     "Lint and package",
+    "Docs contract",
     "deckcraft native save/reopen/export/AssetSync/Pdf",
     "effectcraft native save/reopen/export/AssetSync/Pdf",
 }

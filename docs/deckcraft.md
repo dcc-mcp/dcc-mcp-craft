@@ -36,7 +36,7 @@ Launcher retains install/update ownership.
 DeckCraft has no embedded Python. Install the actual family wheel into an
 existing approved DCC-MCP Runtime profile; do not add an interpreter or manager
 per product. Development uses an isolated environment with the published Core
-`>=0.20.44,<0.21` and official Python MCP SDK. No running shared runtime needs to
+`>=0.22.2,<0.23` and official Python MCP SDK. No running shared runtime needs to
 be changed to inspect or test this source candidate.
 
 ```python

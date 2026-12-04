@@ -30,7 +30,7 @@ def valid_ci():
         "conclusion": "success",
     }
     jobs = {
-        "total_count": 7,
+        "total_count": 8,
         "jobs": [{"name": name, "status": "completed", "conclusion": "success"} for name in release.EXPECTED_JOBS],
     }
     return run, jobs

@@ -24,7 +24,7 @@ env:
 
 jobs:
   unit:
-    name: ${{ matrix.os }} / Python ${{ matrix.python }} / Core 0.20.44
+    name: ${{ matrix.os }} / Python ${{ matrix.python }} / Core 0.22.2
     strategy:
       fail-fast: false
       matrix:
@@ -42,8 +42,31 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e ".[dev,native-test]" "dcc-mcp-core==0.20.44"
+      - run: python -m pip install -e ".[dev,native-test]" "dcc-mcp-core==0.22.2"
       - run: python -m pytest -p no:cacheprovider
+
+  docs:
+    name: Docs contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check documentation contract
+        run: >-
+          python -c
+          "import pathlib, sys, urllib.request;
+          target = pathlib.Path('docs_lint.py');
+          target.write_bytes(urllib.request.urlopen(
+          'https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/docs_lint.py',
+          timeout=30).read());
+          sys.argv = ['docs_lint.py', 'README.md', '--check-symbols', '--fail-on', 'warning'];
+          exec(compile(target.read_bytes(), str(target), 'exec'), {'__name__': '__main__'})"
 
   package:
     name: Lint and package
