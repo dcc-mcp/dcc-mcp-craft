@@ -12,6 +12,47 @@ This package adds the next product profiles without creating empty packages
 for the rest of the portfolio. It is not a claim of complete ArtCraft family,
 desktop GUI, every native tool/format or production color-management support.
 
+## Install and enable the official CLI
+
+`dccmcp` is the standard installation and enablement path for shell-capable
+agents. The installer also provides `dcc-mcp-cli` as a compatibility alias.
+Review the installer before running it. On Linux or macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+On Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Keep the CLI current with `dccmcp update check` and `dccmcp update apply`.
+Use the CLI to discover hosts and tools, review the returned JSON plan, then
+execute an approved installation:
+
+```bash
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "deckcraft native presentation" --dcc-type deckcraft
+dccmcp describe <tool-slug>
+dccmcp install --dcc-type deckcraft --json
+dccmcp install --dcc-type deckcraft --execute --json
+```
+
+This adapter needs `dcc-mcp-core` 0.22.2 or newer and the approved shared
+DCC-MCP Runtime for Python dependencies. Core keeps its existing Python 3.7
+compatibility declaration; this bounded candidate itself uses Python 3.10 or
+newer because the audited native qualification code needs that language level.
+See the
+[adapter install runbook](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop)
+for verification, upgrade and removal steps.
+
 ## Runtime and installation
 
 Python 3.10+ is required by the official MCP SDK. Reuse an already approved
